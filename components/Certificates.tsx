@@ -14,6 +14,13 @@ type Certificate = {
 
 const certificates: Certificate[] = [
   {
+    title: "CompTIA\nSecurity+",
+    category: "Security",
+    fullName: "CompTIA Security+ Certification",
+    src: "/certificates/SecurityPlus.png",
+    pdf: "/certificates/pdf/SecurityPlus.pdf",
+  },
+  {
     title: "iSAQB CPSA-F\nSoftware Architecture",
     category: "Architektur",
     fullName: "iSAQB® CPSA-F Software Architecture – Foundation Level",
