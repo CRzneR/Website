@@ -125,7 +125,6 @@ export default function ProjektListe() {
       filter === "Alle Projekte"
         ? projects
         : projects.filter((project) => project.categories.includes(filter));
-    // sort() ist stabil: Projekte mit gleichem Jahr behalten ihre Reihenfolge aus projects.ts
     return [...filtered].sort((a, b) => (sort === "newest" ? b.year - a.year : a.year - b.year));
   }, [filter, sort]);
 

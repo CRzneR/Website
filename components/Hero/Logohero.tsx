@@ -101,6 +101,9 @@ const LIGHTS: Record<LightType, { r: number; stops: LightStop[] }> = {
   },
 };
 
+/* Radialer Licht-Verlauf. Er liegt bewusst IN jeder Schicht:
+   Verläufe aus einem anderen SVG würden die 3D-Ebenen nicht neu zeichnen.
+   cx/cy und stop-opacity werden imperativ im Effekt gesetzt (kein React-Re-Render pro Frame). */
 function LightGradient({ id, type }: { id: string; type: LightType }) {
   const cfg = LIGHTS[type];
   return (
@@ -242,7 +245,7 @@ export default function LogoHero() {
   const heroRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
-  const uid = useId().replace(/:/g, "");
+  const uid = useId().replace(/:/g, ""); // Doppelpunkte sind in url(#…) problematisch
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -279,6 +282,7 @@ export default function LogoHero() {
       }
       for (const s of stops) s.el.setAttribute("stop-opacity", (s.max * light.i).toFixed(3));
 
+      // Richtung Licht → Logo-Mitte bestimmt, wie weit sich die Farben aufspalten
       const vx = CENTER.x - light.x;
       const vy = CENTER.y - light.y;
       const len = Math.hypot(vx, vy) || 1;
@@ -398,11 +402,12 @@ export default function LogoHero() {
 
       {/* ---------- Text links ---------- */}
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>
-          <span className={styles.eyebrowIndex}>{"// 01"}</span>
-          Digital Development
-        </p>
+        {/* Die Zeile "Webentwickler aus München" gehört zur h1 – sieht aus wie bisher, zählt für Google aber zur Hauptüberschrift */}
         <h1 className={styles.title}>
+          <span className={styles.eyebrow}>
+            <span className={styles.eyebrowIndex}>{"// 01"}</span>
+            Webentwickler aus München
+          </span>
           Digitale
           <br />
           <span className={styles.titleAccent}>Lösungen.</span>

@@ -4,12 +4,14 @@ import Leistungen from "@/components/UeberMich/Leistungen";
 import MeinWeg from "@/components/UeberMich/Meinweg";
 import SkillsPhilosophie from "@/components/UeberMich/Skillphilosophie";
 import Certificates from "@/components/Certificates";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Über mich – Christoph Renz",
+export const metadata: Metadata = pageMetadata({
+  title: "Über mich – Webentwickler aus München",
   description:
-    "Christoph Renz – kreativer Webentwickler mit Fokus auf modernes Webdesign, saubere Entwicklung und digitale Lösungen.",
-};
+    "Christoph Renz, Webentwickler aus München: Werdegang, Zertifikate und Arbeitsweise – modernes Webdesign, saubere Entwicklung mit Next.js und React.",
+  path: "/about/",
+});
 
 export default function UeberMichPage() {
   return (

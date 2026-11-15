@@ -13,7 +13,7 @@ const projects: Project[] = [
   {
     name: "CelesteHomeDesign",
     role: "Webdesign/ Entwicklung/ Self Management",
-    src: "/projects/celestehomedesign.png",
+    src: "/projects/celestehomedesign.webp",
     href: "https://celestehomedesign.de",
   },
   {

@@ -10,6 +10,8 @@ type Certificate = {
   fullName: string;
   src: string;
   pdf?: string;
+  /** Optische Größenkorrektur, falls das Bild viel Rand hat (1 = unverändert) */
+  scale?: number;
 };
 
 const certificates: Certificate[] = [
@@ -19,6 +21,7 @@ const certificates: Certificate[] = [
     fullName: "CompTIA Security+ Certification",
     src: "/certificates/SecurityPlus.png",
     pdf: "/certificates/pdf/SecurityPlus.pdf",
+    scale: 1,
   },
   {
     title: "iSAQB CPSA-F\nSoftware Architecture",
@@ -26,21 +29,23 @@ const certificates: Certificate[] = [
     fullName: "iSAQB® CPSA-F Software Architecture – Foundation Level",
     src: "/certificates/isaqb.png",
     pdf: "/certificates/pdf/isaqb.pdf",
+    scale: 1,
   },
-
   {
     title: "Microsoft Certified\nFundamentals",
     category: "Cloud",
     fullName: "Microsoft Certified Fundamentals",
     src: "/certificates/ms-fundamentals.png",
     pdf: "/certificates/pdf/Azure-900.png",
+    scale: 1,
   },
   {
     title: "CompTIA\nTech+",
     category: "IT-Grundlagen",
     fullName: "CompTIA Tech+",
-    src: "/certificates/comptia-techplus.png",
+    src: "/certificates/CompTIA-A.png",
     pdf: "/certificates/pdf/CompTIA.pdf",
+    scale: 1,
   },
   {
     title: "OpenEDG JS Institute\nWDE",
@@ -48,6 +53,7 @@ const certificates: Certificate[] = [
     fullName: "OpenEDG JS Institute — WDE",
     src: "/certificates/openedg-wde.png",
     pdf: "/certificates/pdf/WebDeveloper.pdf",
+    scale: 1,
   },
   {
     title: "OpenEDG JS Institute\nJSE",
@@ -55,6 +61,7 @@ const certificates: Certificate[] = [
     fullName: "OpenEDG JS Institute — JSE",
     src: "/certificates/openedg-jse.png",
     pdf: "/certificates/pdf/JSE.pdf",
+    scale: 1,
   },
 ];
 
@@ -131,14 +138,21 @@ export default function Certificates() {
 
               const content: ReactNode = (
                 <>
-                  <div className="relative h-20 w-20 lg:h-24 lg:w-24">
-                    <Image
-                      src={cert.src}
-                      alt={cert.fullName}
-                      fill
-                      sizes="96px"
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
+                  {/* Feste Badge-Box: für alle Zertifikate identisch */}
+                  <div className="relative h-20 w-20 shrink-0 lg:h-24 lg:w-24">
+                    {/* Wrapper für die optische Größenkorrektur (getrennt vom Hover-Zoom) */}
+                    <div
+                      className="absolute inset-0"
+                      style={{ transform: `scale(${cert.scale ?? 1})` }}
+                    >
+                      <Image
+                        src={cert.src}
+                        alt={cert.fullName}
+                        fill
+                        sizes="96px"
+                        className="object-contain transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
                   </div>
 
                   <p className="mt-6 whitespace-pre-line text-sm leading-snug text-white lg:text-base">

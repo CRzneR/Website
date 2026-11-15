@@ -23,7 +23,7 @@ export const projects: Project[] = [
       "Moderne Website mit individuellem CMS, das dem Kunden ermöglicht, Produkte und Inhalte selbstständig zu verwalten und aktuell zu halten.",
     tags: ["Webdesign", "Entwicklung", "SEO", "Branding"],
     categories: ["Websites", "SEO", "Branding"],
-    image: "/projects/celestehomedesign.png",
+    image: "/projects/celestehomedesign.webp",
     href: "https://celestehomedesign.de",
   },
   {
@@ -34,7 +34,7 @@ export const projects: Project[] = [
       "Persönliches Haushaltsbuch mit intuitiver Benutzeroberfläche und leistungsstarker Datenanalyse.",
     tags: ["Web App", "UX/UI", "Entwicklung", "Finanzen"],
     categories: ["Web Apps"],
-    image: "/projects/bilanzbalance-app.png",
+    image: "/projects/bilanzbalance-app.webp",
     href: "https://bilanzbalance.de/pages/login.html",
   },
   {
@@ -55,7 +55,7 @@ export const projects: Project[] = [
       "Zentrale Plattform für BeerPong mit integrierter Turnierverwaltung und persönlicher Statistik-App. Spieler können Turniere organisieren, eigene Leistungen tracken, ihre Entwicklung verfolgen und die Statistiken anderer Spieler einsehen.",
     tags: ["Web App", "Entwicklung", "Community", "UX/UI"],
     categories: ["Web Apps"],
-    image: "/projects/beerpong-app.png",
+    image: "/projects/beerpong-app.webp",
     href: "https://www.beerpongsportstec.de",
   },
 ];
