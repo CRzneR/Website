@@ -65,7 +65,7 @@ export default function Prozess() {
             </div>
             <p className="mt-5 text-sm leading-relaxed text-soft">{text}</p>
 
-            {/* Pfeil zum nächsten Schritt (nur ab lg, zwischen den Karten) */}
+            {/* Pfeil zum nächsten Schritt */}
             {i < steps.length - 1 && (
               <span
                 aria-hidden="true"

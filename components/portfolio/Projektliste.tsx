@@ -181,7 +181,7 @@ export default function ProjektListe() {
       {/* Projekte */}
       <div aria-live="polite">
         {visible.length > 0 ? (
-          // Nummer = Position in der aktuellen Ansicht (// 01, // 02 …)
+          // Nummer
           visible.map((project, i) => (
             <ProjectRow
               key={project.title}

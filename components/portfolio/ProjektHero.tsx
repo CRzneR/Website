@@ -2,7 +2,6 @@ import { FiCode, FiImage, FiArrowUpRight } from "react-icons/fi";
 import GlowPanel from "@/components/Effects/GlowPanel";
 import Reveal from "@/components/Effects/Reveal";
 
-/* Stilisierte Bergsilhouette für die große Karte – reines SVG, kein Bild nötig */
 function Mountains() {
   return (
     <svg

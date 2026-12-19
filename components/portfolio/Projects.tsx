@@ -2,13 +2,10 @@ export type Category = "Websites" | "Web Apps" | "SEO" | "Branding";
 
 export type Project = {
   title: string;
-  /* Kleines Label über dem Titel */
   type: "Website" | "Web App";
   year: number;
   description: string;
-  /* Angezeigte Tags */
   tags: string[];
-  /* Für Filter */
   categories: Category[];
   image: string;
   href?: string;
@@ -38,14 +35,14 @@ export const projects: Project[] = [
     href: "https://bilanzbalance.de/pages/login.html",
   },
   {
-    title: "Kevin Kamin",
+    title: "Musenklang",
     type: "Website",
     year: 2026,
     description:
-      "Professionelle Website für einen selbstständigen Energieberater – mit klarer Leistungsdarstellung, moderner Gestaltung und intuitiver Nutzerführung für einen vertrauensvollen digitalen Auftritt.",
+      "Professionelle Webseite für eine freie Traurednerin mit Fokus auf ansprechendes Design, Benutzerfreundlichkeit und Suchmaschinenoptimierung.",
     tags: ["Webdesign", "Entwicklung", "SEO"],
     categories: ["Websites", "SEO"],
-    image: "/projects/kevin-kamin.png",
+    image: "/projects/musenklang.webp",
   },
   {
     title: "BeerPong Sportstec",

@@ -17,9 +17,9 @@ const projects: Project[] = [
     href: "https://celestehomedesign.de",
   },
   {
-    name: "Kevin Kamin",
+    name: "Musenklang",
     role: "Webdesign/ Entwicklung",
-    src: "/projects/kevin-kamin.png",
+    src: "/projects/musenklang.webp",
   },
 ];
 
